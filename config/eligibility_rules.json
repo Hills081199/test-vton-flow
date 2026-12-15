@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "_note": "Thresholds are starting points. Tune them on real photos in M3 and record changes in docs/DECISIONS.md.",
+  "person_image": {
+    "min_short_side_px": 512,
+    "blur_laplacian_min": 60.0,
+    "brightness_min": 45.0,
+    "brightness_max": 220.0,
+    "min_person_height_ratio": 0.45,
+    "min_person_mean_score": 0.25,
+    "person_score_top_k": 8
+  },
+  "keypoints": {
+    "min_score": 0.35,
+    "border_margin_ratio": 0.012,
+    "ankle_bottom_ratio": 0.04,
+    "consistency": {"enabled": true, "min_score": 0.2}
+  },
+  "regions": {
+    "face":       {"points": ["nose", "l_eye", "r_eye"], "min_visible": 1},
+    "shoulders":  {"points": ["l_shoulder", "r_shoulder"], "min_visible": 2},
+    "elbows":     {"points": ["l_elbow", "r_elbow"], "min_visible": 1},
+    "hips":       {"points": ["l_hip", "r_hip"], "min_visible": 2},
+    "knees":      {"points": ["l_knee", "r_knee"], "min_visible": 2},
+    "ankles":     {"points": ["l_ankle", "r_ankle"], "min_visible": 2},
+    "left_foot":  {"points": ["l_big_toe", "l_small_toe", "l_heel"], "min_visible": 2},
+    "right_foot": {"points": ["r_big_toe", "r_small_toe", "r_heel"], "min_visible": 2}
+  },
+  "region_issue_codes": {
+    "shoulders": "MISSING_SHOULDERS",
+    "elbows": "MISSING_ELBOWS",
+    "hips": "MISSING_HIPS",
+    "knees": "MISSING_KNEES",
+    "ankles": "MISSING_ANKLES",
+    "left_foot": "MISSING_FEET",
+    "right_foot": "MISSING_FEET"
+  },
+  "category_requirements": {
+    "top":       {"required": ["shoulders", "hips"], "recommended": ["elbows"]},
+    "bottom":    {"required": ["hips", "knees", "ankles"]},
+    "one_piece": {"required": ["shoulders", "hips", "knees", "ankles"]},
+    "shoes":     {"required": ["ankles", "left_foot", "right_foot"], "block_if_feet_cropped": true, "min_foot_length_px": 40}
+  },
+  "default_length": {"bottom": "long", "one_piece": "short"},
+  "garment_image": {
+    "min_short_side_px": 256,
+    "foreground_ratio_min": 0.04,
+    "foreground_ratio_max": 0.97
+  }
+}

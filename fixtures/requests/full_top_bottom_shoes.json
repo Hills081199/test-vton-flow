@@ -1,0 +1,19 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "full_top_bottom_shoes",
+  "pose_fixture": "fixtures/pose/full_body_front.json",
+  "items": [
+    {
+      "category": "top"
+    },
+    {
+      "category": "bottom",
+      "length": "long"
+    },
+    {
+      "category": "shoes"
+    }
+  ],
+  "expected_status": "pass",
+  "expected_block_codes": []
+}

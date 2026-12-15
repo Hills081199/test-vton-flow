@@ -1,0 +1,12 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "upper_top_ok",
+  "pose_fixture": "fixtures/pose/upper_body_only.json",
+  "items": [
+    {
+      "category": "top"
+    }
+  ],
+  "expected_status": "pass",
+  "expected_block_codes": []
+}

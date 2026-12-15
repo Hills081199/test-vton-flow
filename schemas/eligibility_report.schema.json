@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "von/eligibility_report",
+  "type": "object",
+  "required": ["ok", "status", "issues", "regions", "timings_ms"],
+  "properties": {
+    "ok": {"type": "boolean"},
+    "status": {"enum": ["pass", "retake_person", "replace_garment", "retake_both"]},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "target", "message_vi", "message_en"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-Z_]+$"},
+          "severity": {"enum": ["block", "warn"]},
+          "target": {"type": "string", "pattern": "^(person|request|garment:[0-9]+)$"},
+          "message_vi": {"type": "string", "minLength": 1},
+          "message_en": {"type": "string", "minLength": 1},
+          "details": {"type": "object"}
+        }
+      }
+    },
+    "regions": {"type": "object"},
+    "timings_ms": {"type": "object", "additionalProperties": {"type": "number"}}
+  }
+}

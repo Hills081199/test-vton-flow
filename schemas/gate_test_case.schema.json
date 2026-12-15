@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "von/gate_test_case",
+  "type": "object",
+  "required": ["case_id", "pose_fixture", "items", "expected_status", "expected_block_codes"],
+  "properties": {
+    "_note": {"type": "string"},
+    "case_id": {"type": "string"},
+    "pose_fixture": {"type": "string"},
+    "items": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["category"],
+      "properties": {"category": {"enum": ["top", "bottom", "one_piece", "shoes"]}, "length": {"enum": ["short", "long"]}}}},
+    "expected_status": {"enum": ["pass", "retake_person", "replace_garment", "retake_both"]},
+    "expected_block_codes": {"type": "array", "items": {"type": "string"}}
+  }
+}

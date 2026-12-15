@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "von/tryon_result",
+  "type": "object",
+  "required": ["run_id", "status", "profile", "eligibility", "stages", "output_image", "timings_ms"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "status": {"enum": ["completed", "rejected", "failed"]},
+    "profile": {"type": "string"},
+    "eligibility": {"$ref": "eligibility_report"},
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "category", "engine", "ms"],
+        "properties": {
+          "index": {"type": "integer"},
+          "category": {"enum": ["top", "bottom", "one_piece", "shoes"]},
+          "engine": {"type": "string"},
+          "ms": {"type": "number"},
+          "output": {"type": "string"}
+        }
+      }
+    },
+    "output_image": {"type": ["string", "null"]},
+    "error": {"type": "string"},
+    "timings_ms": {"type": "object", "required": ["total"], "properties": {"gate": {"type": ["number", "null"]}, "total": {"type": "number"}}}
+  }
+}

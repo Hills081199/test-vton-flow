@@ -1,0 +1,61 @@
+{
+ "_note": "FICTIONAL test keypoints, not from a real person; frame from the waist down to the ankles (no head/shoulders, no feet)",
+ "image_size": [
+  768,
+  1024
+ ],
+ "persons": [
+  {
+   "l_shoulder": [
+    500,
+    20,
+    0.1
+   ],
+   "r_shoulder": [
+    268,
+    20,
+    0.1
+   ],
+   "l_elbow": [
+    540,
+    40,
+    0.1
+   ],
+   "r_elbow": [
+    227,
+    40,
+    0.1
+   ],
+   "l_hip": [
+    460,
+    140,
+    0.85
+   ],
+   "r_hip": [
+    308,
+    140,
+    0.85
+   ],
+   "l_knee": [
+    466,
+    560,
+    0.85
+   ],
+   "r_knee": [
+    302,
+    560,
+    0.85
+   ],
+   "l_ankle": [
+    470,
+    930,
+    0.8
+   ],
+   "r_ankle": [
+    298,
+    930,
+    0.8
+   ]
+  }
+ ]
+}

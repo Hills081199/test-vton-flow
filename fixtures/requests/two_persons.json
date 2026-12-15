@@ -1,0 +1,14 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "two_persons",
+  "pose_fixture": "fixtures/pose/two_persons.json",
+  "items": [
+    {
+      "category": "top"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "MULTIPLE_PERSONS"
+  ]
+}

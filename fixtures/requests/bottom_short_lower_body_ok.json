@@ -1,0 +1,13 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "bottom_short_lower_body_ok",
+  "pose_fixture": "fixtures/pose/lower_body_only.json",
+  "items": [
+    {
+      "category": "bottom",
+      "length": "short"
+    }
+  ],
+  "expected_status": "pass",
+  "expected_block_codes": []
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "back_view_top",
+  "pose_fixture": "fixtures/pose/back_view.json",
+  "items": [
+    {
+      "category": "top"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "BACK_VIEW"
+  ]
+}

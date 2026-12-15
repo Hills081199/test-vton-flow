@@ -1,0 +1,9 @@
+[project]
+name = "von-tryon-core"
+version = "0.1.0"
+description = "VON virtual try-on core: eligibility gate + ComfyUI try-on orchestration"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:warnings"

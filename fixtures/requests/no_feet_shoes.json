@@ -1,0 +1,14 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "no_feet_shoes",
+  "pose_fixture": "fixtures/pose/no_feet_points.json",
+  "items": [
+    {
+      "category": "shoes"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "MISSING_FEET"
+  ]
+}

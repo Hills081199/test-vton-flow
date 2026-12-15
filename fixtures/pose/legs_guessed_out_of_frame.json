@@ -1,0 +1,126 @@
+{
+ "_note": "FICTIONAL test keypoints, not from a real person; photo ends at mid-thigh but the model guesses knees at the bottom edge and ankles ABOVE the knees (anatomically impossible)",
+ "image_size": [
+  768,
+  1024
+ ],
+ "persons": [
+  {
+   "nose": [
+    384,
+    195,
+    0.95
+   ],
+   "l_eye": [
+    405,
+    170,
+    0.95
+   ],
+   "r_eye": [
+    362,
+    170,
+    0.95
+   ],
+   "l_ear": [
+    432,
+    190,
+    0.9
+   ],
+   "r_ear": [
+    335,
+    190,
+    0.9
+   ],
+   "l_shoulder": [
+    500,
+    380,
+    0.82
+   ],
+   "r_shoulder": [
+    268,
+    380,
+    0.8
+   ],
+   "l_elbow": [
+    540,
+    590,
+    0.85
+   ],
+   "r_elbow": [
+    227,
+    590,
+    0.85
+   ],
+   "l_wrist": [
+    500,
+    680,
+    0.85
+   ],
+   "r_wrist": [
+    268,
+    680,
+    0.85
+   ],
+   "l_hip": [
+    455,
+    860,
+    0.78
+   ],
+   "r_hip": [
+    310,
+    850,
+    0.78
+   ],
+   "l_knee": [
+    455,
+    1010,
+    0.74
+   ],
+   "r_knee": [
+    310,
+    1012,
+    0.75
+   ],
+   "l_ankle": [
+    455,
+    940,
+    0.36
+   ],
+   "r_ankle": [
+    310,
+    960,
+    0.34
+   ],
+   "l_big_toe": [
+    500.1,
+    1236.0,
+    0.02
+   ],
+   "l_small_toe": [
+    527.1,
+    1222.5,
+    0.02
+   ],
+   "l_heel": [
+    459.6,
+    1202.25,
+    0.02
+   ],
+   "r_big_toe": [
+    267.9,
+    1236.0,
+    0.02
+   ],
+   "r_small_toe": [
+    240.89999999999998,
+    1222.5,
+    0.02
+   ],
+   "r_heel": [
+    308.4,
+    1202.25,
+    0.02
+   ]
+  }
+ ]
+}

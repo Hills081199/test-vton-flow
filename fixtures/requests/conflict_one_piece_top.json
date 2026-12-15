@@ -1,0 +1,17 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "conflict_one_piece_top",
+  "pose_fixture": "fixtures/pose/full_body_front.json",
+  "items": [
+    {
+      "category": "one_piece"
+    },
+    {
+      "category": "top"
+    }
+  ],
+  "expected_status": "replace_garment",
+  "expected_block_codes": [
+    "CONFLICTING_ITEMS"
+  ]
+}

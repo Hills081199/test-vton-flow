@@ -1,0 +1,74 @@
+{
+  "_von": {
+    "status": "VERIFIED 2026-12-15 - executed end-to-end via ComfyUI API on MacBook M2 (MPS) with the MPS patch; output quality NOT yet accepted (see docs/PROGRESS.md)",
+    "engine": "FASHN VTON v1.5 via custom node pack ComfyUI-FASHN-VTON (drphero)",
+    "verify": [
+      "garment_photo_type accepts only 'model' | 'flat-lay'; category only 'tops' | 'bottoms' | 'one-pieces' (see config/engines.json maps).",
+      "Not yet run on an NVIDIA GPU: re-verify there (set status again with date + GPU)."
+    ],
+    "placeholders": [
+      "PERSON_IMAGE",
+      "GARMENT_IMAGE",
+      "CATEGORY",
+      "GARMENT_PHOTO_TYPE",
+      "STEPS",
+      "CFG",
+      "SEED"
+    ]
+  },
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{PERSON_IMAGE}}"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{GARMENT_IMAGE}}"
+    }
+  },
+  "3": {
+    "class_type": "FashnVtonLoader",
+    "inputs": {
+      "model": "fashn-ai/fashn-vton-1.5"
+    }
+  },
+  "4": {
+    "class_type": "FashnVtonInference",
+    "inputs": {
+      "pipeline": [
+        "3",
+        0
+      ],
+      "person_image": [
+        "1",
+        0
+      ],
+      "garment_image": [
+        "2",
+        0
+      ],
+      "garment_photo_type": "{{GARMENT_PHOTO_TYPE}}",
+      "category": "{{CATEGORY}}",
+      "skip_cfg_last_n_steps": 1,
+      "segmentation_free": true,
+      "steps": "{{STEPS}}",
+      "cfg": "{{CFG}}",
+      "seed": "{{SEED}}",
+      "keep_model_loaded": true,
+      "pose_source": "auto",
+      "parser_backend": "fashn_human_parser"
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "von_clothes"
+    }
+  }
+}

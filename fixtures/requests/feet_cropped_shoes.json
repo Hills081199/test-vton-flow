@@ -1,0 +1,14 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "feet_cropped_shoes",
+  "pose_fixture": "fixtures/pose/feet_cropped.json",
+  "items": [
+    {
+      "category": "shoes"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "FEET_CROPPED"
+  ]
+}

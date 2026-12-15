@@ -1,0 +1,8 @@
+# Core (gate + orchestration). ComfyUI itself is installed separately (docs/08-setup-mac-m2.md).
+numpy>=1.24
+opencv-python-headless>=4.9
+requests>=2.31
+rtmlib>=0.0.13          # DWPose/RTMW wholebody, ONNX — verify version on install (D-004)
+onnxruntime>=1.17       # CPU on Mac; on NVIDIA use onnxruntime-gpu instead
+jsonschema>=4.21
+pytest>=8.0

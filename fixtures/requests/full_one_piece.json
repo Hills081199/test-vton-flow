@@ -1,0 +1,13 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "full_one_piece",
+  "pose_fixture": "fixtures/pose/full_body_front.json",
+  "items": [
+    {
+      "category": "one_piece",
+      "length": "long"
+    }
+  ],
+  "expected_status": "pass",
+  "expected_block_codes": []
+}

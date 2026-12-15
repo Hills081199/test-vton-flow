@@ -1,0 +1,16 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "bottom_legs_guessed_blocked",
+  "pose_fixture": "fixtures/pose/legs_guessed_out_of_frame.json",
+  "items": [
+    {
+      "category": "bottom",
+      "length": "short"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "MISSING_KNEES",
+    "MISSING_ANKLES"
+  ]
+}

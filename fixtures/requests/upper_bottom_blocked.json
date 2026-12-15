@@ -1,0 +1,16 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "upper_bottom_blocked",
+  "pose_fixture": "fixtures/pose/upper_body_only.json",
+  "items": [
+    {
+      "category": "bottom",
+      "length": "long"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "MISSING_KNEES",
+    "MISSING_ANKLES"
+  ]
+}

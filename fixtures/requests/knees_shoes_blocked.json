@@ -1,0 +1,15 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "knees_shoes_blocked",
+  "pose_fixture": "fixtures/pose/head_to_knees.json",
+  "items": [
+    {
+      "category": "shoes"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "MISSING_ANKLES",
+    "MISSING_FEET"
+  ]
+}

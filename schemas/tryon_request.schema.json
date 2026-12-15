@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "von/tryon_request",
+  "title": "Try-on request (contract the future SaaS backend sends to the core)",
+  "type": "object",
+  "required": ["person_image", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string"},
+    "person_image": {"type": "string", "description": "Path or object-storage URI of the person photo"},
+    "items": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["category", "image"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {"enum": ["top", "bottom", "one_piece", "shoes"]},
+          "image": {"type": "string"},
+          "length": {"enum": ["short", "long"]},
+          "photo_type": {"enum": ["auto", "flat_lay", "model"], "default": "auto"},
+          "sku": {"type": "string"}
+        }
+      }
+    },
+    "profile": {"type": "string", "default": "gpu"},
+    "options": {
+      "type": "object",
+      "properties": {
+        "seed": {"type": "integer"},
+        "return_stages": {"type": "boolean", "default": false},
+        "skip_gate": {"type": "boolean", "default": false, "description": "Admin/debug only"}
+      }
+    }
+  }
+}

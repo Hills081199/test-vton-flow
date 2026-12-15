@@ -1,0 +1,41 @@
+{
+  "_note": "Profiles pick one engine per role. Engine params are starting points; tune in M4/M6 and log in docs/DECISIONS.md.",
+  "profiles": {
+    "mock": {"clothes": "mock", "shoes": "mock"},
+    "mac":  {"clothes": "fashn_vton_comfy", "shoes": "mock"},
+    "gpu_clothes": {"clothes": "fashn_vton_comfy", "shoes": "mock"},
+    "gpu_clothes_fast": {"clothes": "fashn_vton_comfy_fast", "shoes": "mock"},
+    "gpu":  {"clothes": "fashn_vton_comfy", "shoes": "qwen_edit_2509_shoes_comfy"},
+    "gpu_fast": {"clothes": "fashn_vton_comfy_fast", "shoes": "qwen_edit_2509_shoes_comfy_lightning"}
+  },
+  "engines": {
+    "mock": {"type": "mock"},
+    "fashn_vton_comfy": {
+      "type": "comfy",
+      "template": "workflows/api/tryon_clothes_fashn_v15.api.json",
+      "timeout_s": 1800,
+      "params": {"steps": 30, "cfg": 1.5, "seed": 42},
+      "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
+      "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
+    },
+    "fashn_vton_comfy_fast": {
+      "type": "comfy",
+      "template": "workflows/api/tryon_clothes_fashn_v15.api.json",
+      "params": {"steps": 12, "cfg": 1.5, "seed": 42},
+      "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
+      "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
+    },
+    "qwen_edit_2509_shoes_comfy": {
+      "type": "comfy_shoes",
+      "template": "workflows/api/tryon_shoes_qwen_edit_2509.api.json",
+      "params": {"steps": 20, "cfg": 2.5, "seed": 42, "crop_pad_ratio": 0.35, "crop_size": 1024, "feather_ratio": 0.08},
+      "prompt": "Replace the shoes on the person's feet in image 1 with the exact shoes from image 2. Keep the same color, material, logo, laces and sole. Keep the legs, pose, floor, lighting and everything else unchanged."
+    },
+    "qwen_edit_2509_shoes_comfy_lightning": {
+      "type": "comfy_shoes",
+      "template": "workflows/api/tryon_shoes_qwen_edit_2509_lightning.api.json",
+      "params": {"steps": 4, "cfg": 1.0, "seed": 42, "crop_pad_ratio": 0.35, "crop_size": 1024, "feather_ratio": 0.08},
+      "prompt": "Replace the shoes on the person's feet in image 1 with the exact shoes from image 2. Keep the same color, material, logo, laces and sole. Keep the legs, pose, floor, lighting and everything else unchanged."
+    }
+  }
+}

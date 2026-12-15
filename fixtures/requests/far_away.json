@@ -1,0 +1,14 @@
+{
+  "_note": "FICTIONAL test case",
+  "case_id": "far_away",
+  "pose_fixture": "fixtures/pose/person_far_away.json",
+  "items": [
+    {
+      "category": "top"
+    }
+  ],
+  "expected_status": "retake_person",
+  "expected_block_codes": [
+    "PERSON_TOO_SMALL"
+  ]
+}
