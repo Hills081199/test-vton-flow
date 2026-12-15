@@ -5,6 +5,7 @@ Nodes:
   VON Gate              : stops the workflow with the user message when passed == False
   VON Feet Crop         : IMAGE -> square feet crop + crop box JSON
   VON Paste Back        : base IMAGE + edited crop + box JSON -> IMAGE
+  VON Garment Composite : original IMAGE + try-on IMAGE -> original outside the garment area (needs fashn-human-parser)
 """
 import json
 import os
@@ -127,15 +128,61 @@ class VONPasteBack:
         return (_to_tensor(out),)
 
 
+_PARSER = {}
+
+
+def _parser():
+    """FASHN human parser (fashn-human-parser package, installed with ComfyUI-FASHN-VTON), kept on the GPU."""
+    if "p" not in _PARSER:
+        import comfy.model_management
+        from fashn_human_parser import FashnHumanParser
+        _PARSER["p"] = FashnHumanParser(device=str(comfy.model_management.get_torch_device()))
+    return _PARSER["p"]
+
+
+class VONGarmentComposite:
+    """Keep the original pixels outside the garment area (D-014): parse original + try-on output, union of the
+    category's garment/skin labels, dilate, feather, blend. The output is resized to the original size."""
+    CATEGORY = "VON"
+    RETURN_TYPES = ("IMAGE", "MASK")
+    RETURN_NAMES = ("image", "mask")
+    FUNCTION = "composite"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "original": ("IMAGE",), "tryon": ("IMAGE",),
+            "category": (["top", "bottom", "one_piece"],),
+            "dilate_ratio": ("FLOAT", {"default": 0.015, "min": 0.0, "max": 0.1, "step": 0.005}),
+            "feather_ratio": ("FLOAT", {"default": 0.01, "min": 0.0, "max": 0.05, "step": 0.005}),
+        }}
+
+    def composite(self, original, tryon, category, dilate_ratio, feather_ratio):
+        import cv2
+        import torch
+        orig = _to_bgr(original)
+        out = _to_bgr(tryon)
+        h, w = orig.shape[:2]
+        out = cv2.resize(out, (w, h), interpolation=cv2.INTER_LANCZOS4)
+        parser = _parser()
+        lab_before = parser.predict(orig[:, :, ::-1].copy())
+        lab_after = parser.predict(out[:, :, ::-1].copy())
+        mask = compose.garment_region_mask(lab_before, lab_after, category, dilate_ratio, feather_ratio)
+        res = compose.composite(orig, out, mask)
+        return (_to_tensor(res), torch.from_numpy(mask)[None, ...])
+
+
 NODE_CLASS_MAPPINGS = {
     "VONEligibilityCheck": VONEligibilityCheck,
     "VONGate": VONGate,
     "VONFeetCrop": VONFeetCrop,
     "VONPasteBack": VONPasteBack,
+    "VONGarmentComposite": VONGarmentComposite,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "VONEligibilityCheck": "VON Eligibility Check",
     "VONGate": "VON Gate",
     "VONFeetCrop": "VON Feet Crop",
     "VONPasteBack": "VON Paste Back",
+    "VONGarmentComposite": "VON Garment Composite",
 }

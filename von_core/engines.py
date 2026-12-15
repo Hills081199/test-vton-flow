@@ -71,10 +71,12 @@ class ComfyEngine(Engine):
             "PERSON_IMAGE": person_name,
             "GARMENT_IMAGE": garment_name,
             "CATEGORY": self.cfg.get("category_map", {}).get(item.category, item.category),
+            "VON_CATEGORY": item.category,
             "GARMENT_PHOTO_TYPE": self.cfg.get("photo_type_map", {}).get(item.photo_type, item.photo_type),
             "STEPS": p.get("steps", 30),
             "CFG": p.get("cfg", 2.5),
             "SEED": seed if seed >= 0 else random.randint(0, 2**31 - 1),
+            "SKIP_CFG_LAST": p.get("skip_cfg_last_n_steps", 1),
             "PROMPT": self.cfg.get("prompt", ""),
         }
 
@@ -102,10 +104,25 @@ class ComfyEngine(Engine):
         return arr
 
     def run(self, person_bgr, item, pose):
-        out = self._run_comfy(person_bgr, item)
         h, w = person_bgr.shape[:2]
-        if out.shape[:2] != (h, w):
-            out = cv2.resize(out, (w, h), interpolation=cv2.INTER_LANCZOS4)
+        p = self.cfg.get("params", {})
+        if not p.get("crop_person") or pose is None:
+            out = self._run_comfy(person_bgr, item)
+            if out.shape[:2] != (h, w):
+                out = cv2.resize(out, (w, h), interpolation=cv2.INTER_LANCZOS4)
+            return out
+        # D-014: 2:3 crop around the person -> more model pixels for the garment; paste back into the full image.
+        box = compose.person_box(pose, w, h, aspect=p.get("crop_aspect", 2 / 3), pad_ratio=p.get("crop_pad_ratio", 0.12))
+        x0, y0, x1, y1 = box
+        crop = person_bgr[y0:y1, x0:x1].copy()
+        self.debug["images"]["person_box"] = viz.draw_box(person_bgr, box, "person crop 2:3")
+        self.debug["info"]["person_box_xyxy"] = [int(v) for v in box]
+        edited = self._run_comfy(crop, item)
+        if edited.shape[:2] != crop.shape[:2]:
+            edited = cv2.resize(edited, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LANCZOS4)
+        self.debug["images"]["crop_out"] = edited
+        out = person_bgr.copy()
+        out[y0:y1, x0:x1] = edited   # the composite node already kept original pixels outside the garment
         return out
 
 

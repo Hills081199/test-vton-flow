@@ -1,0 +1,54 @@
+diff --git a/fashn_vton/pipeline.py b/fashn_vton/pipeline.py
+index bbe0f31..fa39a6f 100644
+--- a/fashn_vton/pipeline.py
++++ b/fashn_vton/pipeline.py
+@@ -393,13 +393,16 @@ class TryOnPipeline:
+             dt = t_prev - t_curr
+             t_vec = torch.full((batch_size,), t_curr, dtype=dtype, device=device)
+ 
+-            pred = self.tryon_model.forward_for_cfg(images, t_vec, **model_kwargs)
+-            v_c, v_u = pred["v_c"], pred["v_u"]
+-
+-            # Skip CFG at final steps to prevent color saturation
+-            if skip_cfg_last_n_steps > 0 and step_idx >= num_timesteps - skip_cfg_last_n_steps:
+-                v_guided = v_c
++            # Skip CFG at final steps to prevent color saturation. Without CFG only the conditional
++            # pass is needed, so run batch 1 instead of the doubled CFG batch (same v_c, half the compute).
++            skip_cfg = guidance_scale == 1.0 or (
++                skip_cfg_last_n_steps > 0 and step_idx >= num_timesteps - skip_cfg_last_n_steps
++            )
++            if skip_cfg:
++                v_guided = self.tryon_model(images, t_vec, **model_kwargs)["x"]
+             else:
++                pred = self.tryon_model.forward_for_cfg(images, t_vec, **model_kwargs)
++                v_c, v_u = pred["v_c"], pred["v_u"]
+                 v_guided = v_u + guidance_scale * (v_c - v_u)
+ 
+             images = images + dt * v_guided
+diff --git a/fashn_vton/tryon_mmdit.py b/fashn_vton/tryon_mmdit.py
+index fab0ac3..6d2d522 100644
+--- a/fashn_vton/tryon_mmdit.py
++++ b/fashn_vton/tryon_mmdit.py
+@@ -12,13 +12,22 @@ from typing import Optional, Tuple
+ import torch
+ from einops import rearrange, repeat
+ from torch import Tensor, nn
++from torch.nn.attention import SDPBackend, sdpa_kernel
+ 
+ from .utils import cast_tuple, compact, exists, unpack_images
+ 
+ 
+ # Use PyTorch's native scaled dot product attention (SDPA)
++_CUDA_SDPA_PRIORITY = [SDPBackend.CUDNN_ATTENTION, SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH]
++
++
+ def _attn_processor(q: Tensor, k: Tensor, v: Tensor) -> Tensor:
+     """Scaled dot product attention using PyTorch native implementation."""
++    if q.is_cuda:
++        # cuDNN attention is ~1.45x faster than the default memory-efficient kernel here
++        # (Windows wheels have no FlashAttention); falls through to the next backend if unsupported.
++        with sdpa_kernel(_CUDA_SDPA_PRIORITY, set_priority=True):
++            return torch.nn.functional.scaled_dot_product_attention(q, k, v)
+     return torch.nn.functional.scaled_dot_product_attention(q, k, v)
+ 
+ 

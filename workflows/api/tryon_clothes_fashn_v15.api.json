@@ -1,10 +1,10 @@
 {
   "_von": {
-    "status": "VERIFIED 2026-12-15 - executed end-to-end via ComfyUI API on MacBook M2 (MPS) with the MPS patch; output quality NOT yet accepted (see docs/PROGRESS.md)",
+    "status": "VERIFIED 2026-12-15 - executed end-to-end via ComfyUI API on MacBook M2 (MPS, MPS patch) and on Windows 11 + RTX 5060 Ti 16 GB (CUDA 12.8, scripts/patches/fashn_gpu_speed.patch); output quality NOT yet accepted (see docs/PROGRESS.md)",
     "engine": "FASHN VTON v1.5 via custom node pack ComfyUI-FASHN-VTON (drphero)",
     "verify": [
       "garment_photo_type accepts only 'model' | 'flat-lay'; category only 'tops' | 'bottoms' | 'one-pieces' (see config/engines.json maps).",
-      "Not yet run on an NVIDIA GPU: re-verify there (set status again with date + GPU)."
+      "skip_cfg_last_n_steps: with scripts/patches/fashn_gpu_speed.patch the skipped steps run batch 1 (conditional only), so a large value is a speed knob (D-013)."
     ],
     "placeholders": [
       "PERSON_IMAGE",
@@ -13,7 +13,8 @@
       "GARMENT_PHOTO_TYPE",
       "STEPS",
       "CFG",
-      "SEED"
+      "SEED",
+      "SKIP_CFG_LAST"
     ]
   },
   "1": {
@@ -51,7 +52,7 @@
       ],
       "garment_photo_type": "{{GARMENT_PHOTO_TYPE}}",
       "category": "{{CATEGORY}}",
-      "skip_cfg_last_n_steps": 1,
+      "skip_cfg_last_n_steps": "{{SKIP_CFG_LAST}}",
       "segmentation_free": true,
       "steps": "{{STEPS}}",
       "cfg": "{{CFG}}",

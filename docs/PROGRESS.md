@@ -2,6 +2,26 @@
 
 Cập nhật sau mỗi phiên làm việc: ngày, milestone, đã làm, số liệu, bước tiếp theo.
 
+## 2026-12-15 — Sửa "ảnh nhoè" (F3 AC2, D-014): crop 2:3 quanh người + giữ pixel gốc ngoài vùng đồ
+- Phản hồi của bạn (ảnh 600×600, hoodie flat-lay): 8 và 12 bước vẫn nhoè. Nguyên nhân đo được: (1) FASHN vẽ ở 576×864 cố định → ảnh vuông bị thu còn 576×576, người chỉ ~250 px; (2) model vẽ lại toàn ảnh → nền/mặt/quần mềm đi, bậc thang cạnh tay áo nhoè; (3) ít bước/ít CFG → áo thiếu texture.
+- Làm: `compose.person_box` (khung 2:3 quanh keypoints, kẹp trong ảnh), `compose.garment_region_mask` + `compose.composite`; node ComfyUI `VONGarmentComposite` (parser FASHN trên GPU); template `tryon_clothes_fashn_v15_composite.api.json` (DRAFT → chạy thật OK); engine param `crop_person`. Test mới: 3 test trong `tests/test_compose.py` → 42/42 xanh.
+- Kết quả trên ảnh của bạn: nền, mặt, tay, quần giữ nguyên pixel gốc (sắc nét); màu áo xám đúng hơn (bản cũ ngả xanh). Áo vẫn mềm hơn bản 30 bước ở texture vải.
+- Thí nghiệm bộ lấy mẫu (in-process, cùng seed 7, crop ảnh của bạn; SSIM so Euler 30 bước; thời gian gồm tiền xử lý, khi ComfyUI cũng đang giữ GPU): Euler 12/CFG 4: 6,63 s, 0,972 · 12/CFG 11: 9,56 s, 0,988 · 12/CFG 8: 8,32 s, 0,985 · 10/CFG 9: 7,90 s, 0,982 · 10/CFG 6: 6,66 s, 0,978 · 8/CFG 7: 6,27 s, 0,975 · 16/CFG 4: 8,23 s, 0,972 · Heun 6/CFG 2: 6,22 s, 0,973 · Heun 8/CFG 3: 8,69 s, 0,980 · mu 0,5: 0,923 · mu 2,5: 0,957 · cfg 2,0: 0,843. → CFG ở nhiều bước quan trọng hơn số bước; Heun/mu không đáng dùng.
+- E2E `run_tryon.py` (ảnh của bạn + blouse CC0): `gpu_clothes_sharp` (10 bước, CFG 6) 7,47–7,78 s; `gpu_clothes_sharp_12` (12 bước, CFG 11) 10,46–10,77 s. Chậm hơn mục tiêu 5 s: trên RTX 5060 Ti chưa có cấu hình vừa ≤5 s vừa giữ chi tiết áo.
+- Chưa làm: chấm rubric nhiều ảnh (M3); kiểm tra mask khi tay/túi che áo, quần/đầm; chạy trên Mac.
+
+## 2026-12-15 — GPU server (Windows 11, RTX 5060 Ti 16 GB) + tối ưu tốc độ FASHN (M6 sớm, D-013)
+- Máy: RTX 5060 Ti 16 GB (sm_120), driver 616.56, RAM 28 GB. Cài bằng `scripts/setup_windows_gpu.ps1` (chạy được lần đầu; Git + Python 3.11 cài qua winget). PyTorch 2.11.0+cu128 thấy GPU, matmul OK. ComfyUI ở 127.0.0.1:8188. `pytest` 39/39 xanh.
+- Template FASHN chạy end-to-end trên CUDA (không cần bản vá MPS). FASHN dùng bf16, PyTorch SDPA; độ phân giải model cố định 864×576.
+- **Đo trước tối ưu (warm, 1 cặp ảnh, ComfyUI exec time):** tuyến tính ≈ 2,3 s cố định + 1,17 s/bước → 30 bước 37,5 s; 12 bước 16,5 s; 8 bước 11,6 s. Profile trong tiến trình: DWPose 1,42–1,52 s (chạy **CPU** vì chỉ cài `onnxruntime` CPU), human parser 0,34–0,41 s; mỗi bước CFG = batch 2.
+- **Microbench 1 bước transformer:** CFG batch 2: 1186 ms; chỉ conditional batch 1: 584 ms; + cuDNN attention: 400 ms (rel err so với efficient 1%); + fp8 Linear (`torch._scaled_mm`, 140 lớp): 370 ms nhưng rel err 6% → bỏ. FlashAttention không có trong wheel Windows; không có triton → không `torch.compile`.
+- **Đã làm:** (1) `scripts/patches/fashn_gpu_speed.patch` cho node FASHN (commit 7baa084): bước không áp CFG chạy batch 1 (cùng toán học), ưu tiên cuDNN attention trên CUDA. (2) `onnxruntime-gpu==1.22.0` (CUDA 12; bản 1.32 cần CUDA 13 → DWPose rơi về CPU) → DWPose trên GPU. (3) Template thêm placeholder `SKIP_CFG_LAST` (`params.skip_cfg_last_n_steps`, mặc định 1). (4) `gpu_clothes_fast` = 8 bước, CFG chỉ 2 bước đầu; thêm `gpu_clothes_fast_nocfg` = 12 bước không CFG. (5) Setup script cài ort-gpu 1.22 + áp bản vá.
+- **Sau tối ưu (ComfyUI exec, median 2 lần, seed khác nhau):** 30 bước/CFG 24,5 s · 12 bước/CFG 9,7 s · **8 bước/CFG 2 bước đầu 4,3 s** · 12 bước không CFG 5,1 s · 8 bước không CFG 3,5 s. Chi phí cố định còn ~0,3 s.
+- **E2E `run_tryon.py` (gồm gate ~0,3 s, upload, lưu ảnh/trace), 2 áo:** `gpu_clothes_fast` 5,13 / 5,34 s; `gpu_clothes_fast_nocfg` 5,85 / 5,93 s. VRAM peak (in-process) 3,2 GB.
+- **Chất lượng (nhìn, 1 người × 1 áo blouse, chưa chấm rubric):** 30 bước bản vá ≈ bản cũ. 8 bước/CFG 2 bước: mềm hơn, nếp ly kém sắc. 12 bước không CFG: giữ chi tiết khá, màu nhạt hơn. 8 bước không CFG: nhoè rõ → không dùng. Mọi cấu hình với garment `photo_type=model` trên ma-nơ-canh đều có lúc đổi luôn quần (segmentation_free=true).
+- **Bẫy benchmark:** ComfyUI cache kết quả khi input y hệt (cùng ảnh + seed cố định 42) → lần chạy lặp trả về ~0,02 s. `benchmark.py --repeat` với seed cố định sẽ đo cache, không đo suy luận — cần đổi seed mỗi lần lặp (chưa sửa).
+- Chưa đạt / còn mở: chất lượng chưa chấm (M3); nền/tay áo bị dính hoạ tiết thảm với ảnh hoodie flat-lay nền rối (F3 AC2, B4); giày (M4) chưa làm.
+
 ## 2026-12-15 — M2 (một phần): FASHN VTON v1.5 chạy thật trên MacBook Air M2 (MPS)
 - Cài: ComfyUI + node `drphero/ComfyUI-FASHN-VTON` (Python 3.11, PyTorch 2.15 MPS). Node yêu cầu `onnxruntime-gpu` (không có trên Mac) → dùng `onnxruntime` CPU. Weights tự tải về `ComfyUI/models/fashn-vton/` (~2 GB + DWPose).
 - **Template `tryon_clothes_fashn_v15.api.json` sửa theo mã nguồn node** (trước đó là đoán): loader có input `model`; `garment_photo_type` chỉ nhận `model`|`flat-lay`; `category` `tops`|`bottoms`|`one-pieces`; thêm `cfg`, `seed`, `keep_model_loaded`, `pose_source`, `parser_backend`. `auto` → `flat-lay` trong engines.json.
@@ -57,4 +77,6 @@ Cập nhật sau mỗi phiên làm việc: ngày, milestone, đã làm, số li�
 
 | Ngày | Profile | Máy/GPU | Bước | Gate p50 | E2E p50/p95 (ms) | Fidelity TB | Ghi chú |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 2026-12-15 | gpu_clothes (trước tối ưu) | RTX 5060 Ti 16 GB | 30 | ~380–610 | 39 400 (n=1) | — | 1 cặp ảnh, không phải benchmark.py |
+| 2026-12-15 | gpu_clothes_fast (D-013) | RTX 5060 Ti 16 GB | 8 (CFG 2 đầu) | ~290–320 | 5 130 / 5 340 (n=2) | — | E2E run_tryon, 2 áo khác nhau |
+| 2026-12-15 | gpu_clothes_fast_nocfg | RTX 5060 Ti 16 GB | 12 (không CFG) | ~275–280 | 5 850 / 5 930 (n=2) | — | E2E run_tryon, 2 áo khác nhau |

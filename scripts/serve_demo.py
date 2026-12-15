@@ -47,6 +47,8 @@ pre{background:#f6f6f6;padding:8px;overflow:auto;font-size:12px} small{color:#66
 .imgs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0} figure{margin:0;max-width:340px} figcaption{font-size:12px;color:#555;text-align:center}
 table{border-collapse:collapse;font-size:12px;margin:6px 0} td,th{border:1px solid #ddd;padding:2px 8px;text-align:left} .badrow{background:#fdecea}
 details{margin:4px 0} summary{cursor:pointer;color:#1b6ef3;font-size:13px} .final img{max-width:560px}
+.cmp{display:flex;gap:12px;align-items:flex-start;margin:12px 0} .cmp figure{flex:1;max-width:none} .cmp img{max-height:620px;object-fit:contain}
+.cmp figure:last-child figcaption{font-weight:700;color:#0a7a2f}
 </style>
 <h2>VON try-on — trang test cục bộ</h2>
 <form id="f">
@@ -63,18 +65,21 @@ details{margin:4px 0} summary{cursor:pointer;color:#1b6ef3;font-size:13px} .fina
  <option value="flat_lay">flat-lay (nền phẳng)</option><option value="model">người mẫu đang mặc</option></select></label>
 </fieldset>
 <fieldset><legend>Chế độ</legend>
-<label>Profile <select name="profile"><option value="mock">mock (không AI, chỉ kiểm tra gate + luồng)</option>
- <option value="mac">mac (quần áo AI thật qua ComfyUI, giày mock)</option>
- <option value="gpu">gpu (cần GPU + model giày)</option></select></label>
+<label>Profile <select name="profile" id="prof"></select></label> <small id="profnote"></small>
 <label><input type="checkbox" name="gate_only"> chỉ kiểm tra gate (không chạy try-on)</label></fieldset>
 <button id="go">Chạy</button> <small id="st"></small>
 </form><div id="out"></div>
 <script>
 const $=s=>document.querySelector(s);
-$('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#st').textContent='đang chạy… (lần đầu tải model pose, có thể >1 phút)';$('#out').innerHTML='';
- try{const r=await fetch('/api/run',{method:'POST',body:new FormData(e.target)});const j=await r.json();render(j)}
+let PROFILES={};
+fetch('/api/profiles').then(r=>r.json()).then(j=>{PROFILES=j.profiles;const s=$('#prof');
+ Object.entries(PROFILES).forEach(([k,p])=>{const o=el('option','',k+' — '+p.label);o.value=k;if(k===j.default)o.selected=true;s.append(o)});
+ s.onchange=()=>$('#profnote').textContent=(PROFILES[s.value]||{}).note||'';s.onchange()});
+$('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#out').innerHTML='';
+ const t0=performance.now(),tick=setInterval(()=>$('#st').textContent='đang chạy… '+((performance.now()-t0)/1000).toFixed(1)+' s',100);
+ try{const r=await fetch('/api/run',{method:'POST',body:new FormData(e.target)});const j=await r.json();j._wall=(performance.now()-t0)/1000;render(j)}
  catch(err){$('#out').textContent='Lỗi: '+err}
- $('#go').disabled=false;$('#st').textContent=''};
+ clearInterval(tick);$('#go').disabled=false;$('#st').textContent=''};
 function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
 function fmt(v){return v===true?'✓':v===false?'✗':v===null||v===undefined?'-':String(v)}
 function table(rows){const t=el('table'),cols=Object.keys(rows[0]),h=el('tr');
@@ -96,9 +101,11 @@ function render(j){const o=$('#out');o.innerHTML='';
  const ban=el('div','banner '+(g.ok?'ok':'bad'));
  ban.append(el('b','',g.ok?'Gate: ĐẠT':'Gate: CHẶN ('+g.status+')'));
  g.issues.forEach(i=>ban.append(el('div',i.severity==='block'?'block':'warn','['+i.code+'] '+i.message_vi)));
- if(j.status&&j.status!=='gate_only')ban.append(el('div','', 'Trạng thái chạy: '+j.status+(j.error?' — '+j.error:'')+(j.timings_ms?' · tổng '+Math.round(j.timings_ms.total)+' ms':'')));
+ if(j.status&&j.status!=='gate_only')ban.append(el('div','', 'Trạng thái chạy: '+j.status+(j.error?' — '+j.error:'')+(j.timings_ms?' · pipeline '+(j.timings_ms.total/1000).toFixed(2)+' s':'')+' · cả request (gồm upload) '+j._wall.toFixed(2)+' s · profile '+j.profile));
  o.append(ban);
- if(j.result_url){const r=el('div','final');r.append(el('b','','Kết quả'),el('br'));const a=el('img');a.src=j.result_url;r.append(a);o.append(r)}
+ if(j.result_url){const g=el('div','cmp');
+  const add=(label,url)=>{const f=el('figure'),a=el('a'),i=el('img');a.href=url;a.target='_blank';i.src=url;a.append(i);f.append(a,el('figcaption','',label));g.append(f)};
+  add('ảnh gốc',j.input_url);(j.garment_urls||[]).forEach(x=>add(x.label,x.url));add('KẾT QUẢ',j.result_url);o.append(g)}
  o.append(el('h3','','Luồng chạy từng bước'));(j.trace||[]).forEach(s=>o.append(card(s)))}
 </script></html>"""
 
@@ -129,6 +136,28 @@ def save_upload(dirpath: str, key: str, fn_data) -> str:
     return path
 
 
+def profile_list():
+    """Profiles from config/engines.json with a short label (clothes steps/CFG, shoes engine) for the page."""
+    with open(os.path.join(ROOT, "config", "engines.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    out = {}
+    for name, prof in cfg["profiles"].items():
+        parts = []
+        for role, eng in prof.items():
+            e = cfg["engines"][eng]
+            if e["type"] == "mock":
+                parts.append(f"{role}: mock")
+                continue
+            p = e.get("params", {})
+            cfg_desc = "không CFG" if p.get("cfg") == 1.0 else f"CFG {p.get('cfg')}"
+            if p.get("skip_cfg_last_n_steps", 0) > 1 and p.get("cfg") != 1.0:
+                cfg_desc += f" ở {p['steps'] - p['skip_cfg_last_n_steps']} bước đầu"
+            parts.append(f"{role}: {p.get('steps')} bước, {cfg_desc}")
+        out[name] = {"label": "; ".join(parts), "note": cfg["engines"][prof["clothes"]].get("_note", "")}
+    default = os.environ.get("VON_PROFILE") or ("gpu_clothes_sharp" if "gpu_clothes_sharp" in out else "mock")
+    return {"profiles": out, "default": default}
+
+
 def handle_run(fields, files):
     if "person" not in files:
         return {"error": "Thiếu ảnh người."}
@@ -156,6 +185,8 @@ def handle_run(fields, files):
             res = run_tryon(person, items, pose, cfg)
     rel = lambda p: "/runs/" + os.path.relpath(p, RUNS).replace(os.sep, "/")
     res["input_url"] = rel(person)
+    res["profile"] = fields.get("profile", "mock")
+    res["garment_urls"] = [{"label": it.category, "url": rel(it.image_path)} for it in items]
     if res.get("output_image"):
         res["result_url"] = rel(res["output_image"])
     tf = os.path.join(RUNS, res["run_id"], "trace.json")
@@ -180,6 +211,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             return self._send(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
+        if self.path == "/api/profiles":
+            return self._send(200, json.dumps(profile_list(), ensure_ascii=False).encode("utf-8"))
         if self.path.startswith("/runs/"):
             rel = self.path[len("/runs/"):].split("?")[0]
             full = os.path.realpath(os.path.join(RUNS, rel))

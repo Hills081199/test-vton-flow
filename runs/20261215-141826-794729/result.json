@@ -1,0 +1,72 @@
+{
+  "run_id": "20261215-141826-794729",
+  "profile": "gpu_clothes_sharp_30",
+  "eligibility": {
+    "ok": true,
+    "status": "pass",
+    "issues": [],
+    "regions": {
+      "inconsistent_points": [
+        "l_ankle",
+        "l_knee",
+        "r_ankle",
+        "r_knee"
+      ],
+      "face": true,
+      "shoulders": true,
+      "elbows": true,
+      "hips": true,
+      "knees": false,
+      "ankles": false,
+      "left_foot": false,
+      "right_foot": false,
+      "feet_cropped": false,
+      "foot_length_px": null,
+      "back_view": false,
+      "person_height_ratio": 0.4941580295562744,
+      "visible_points": [
+        "l_ear",
+        "l_elbow",
+        "l_eye",
+        "l_hip",
+        "l_shoulder",
+        "l_wrist",
+        "nose",
+        "r_ear",
+        "r_elbow",
+        "r_eye",
+        "r_hip",
+        "r_shoulder",
+        "r_wrist"
+      ],
+      "quality": {
+        "width": 600.0,
+        "height": 600.0,
+        "short_side": 600.0,
+        "blur_laplacian_var": 1034.848872053888,
+        "brightness_mean": 125.01148986816406
+      }
+    },
+    "timings_ms": {
+      "quality": 3.5,
+      "pose": 329.3,
+      "total": 489.5
+    }
+  },
+  "stages": [
+    {
+      "index": 0,
+      "category": "top",
+      "engine": "fashn_vton_comfy_sharp_30",
+      "ms": 24726.8,
+      "output": "C:\\Users\\ezycloudx-admin\\tesst-vton\\test-vton-flow\\runs\\20261215-141826-794729\\stage0_top.png"
+    }
+  ],
+  "output_image": "C:\\Users\\ezycloudx-admin\\tesst-vton\\test-vton-flow\\runs\\20261215-141826-794729\\result.png",
+  "timings_ms": {
+    "gate": 489.5,
+    "total": 25285.9
+  },
+  "trace_file": "trace.json",
+  "status": "completed"
+}

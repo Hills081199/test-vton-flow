@@ -56,13 +56,21 @@ $vpy = "$Comfy\.venv\Scripts\python.exe"
 & $vpy -m pip install -r "$Comfy\requirements.txt"
 & $vpy -m pip install -r "$Repo\requirements.txt"
 
-Step "5. FASHN node (CPU onnxruntime for DWPose; avoids CUDA DLL problems on new GPUs)"
+Step "5. FASHN node + speed patch (D-013)"
 $Nodes = "$Comfy\custom_nodes"
 if (-not (Test-Path "$Nodes\ComfyUI-FASHN-VTON")) { git clone --depth 1 https://github.com/drphero/ComfyUI-FASHN-VTON.git "$Nodes\ComfyUI-FASHN-VTON" }
-$req = Get-Content "$Nodes\ComfyUI-FASHN-VTON\requirements.txt" | Where-Object { $_ -notmatch "onnxruntime-gpu" }
-$req += "onnxruntime"
+# DWPose on GPU: onnxruntime-gpu 1.22 is built for CUDA 12 and reuses the CUDA/cuDNN DLLs of the cu128 PyTorch
+# (newer onnxruntime-gpu needs CUDA 13 DLLs). On CPU onnxruntime DWPose costs ~1.4 s per try-on.
+$req = Get-Content "$Nodes\ComfyUI-FASHN-VTON\requirements.txt" | Where-Object { $_ -notmatch "^onnxruntime" }
+$req += "onnxruntime-gpu==1.22.0"
 Set-Content -Path "$Workspace\fashn_req.txt" -Value $req
+& $vpy -m pip uninstall -y onnxruntime
 & $vpy -m pip install -r "$Workspace\fashn_req.txt"
+Push-Location "$Nodes\ComfyUI-FASHN-VTON"
+git apply --check "$Repo\scripts\patches\fashn_gpu_speed.patch" 2>$null
+if ($LASTEXITCODE -eq 0) { git apply "$Repo\scripts\patches\fashn_gpu_speed.patch"; Write-Host "applied fashn_gpu_speed.patch" }
+else { Write-Host "fashn_gpu_speed.patch not applied (already applied, or node source changed: check git diff)" }
+Pop-Location
 if (-not (Test-Path "$Nodes\ComfyUI-VON")) {
   try { New-Item -ItemType Junction -Path "$Nodes\ComfyUI-VON" -Target "$Repo\comfyui_nodes\ComfyUI-VON" | Out-Null } catch { Write-Host "skip ComfyUI-VON junction (optional): $_" }
 }

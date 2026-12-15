@@ -1,0 +1,457 @@
+{
+ "steps": [
+  {
+   "id": "request",
+   "title": "1. Yêu cầu",
+   "status": "ok",
+   "ms": null,
+   "summary": "1 món: top",
+   "rows": [
+    {
+     "món": "top",
+     "độ dài": "-",
+     "loại ảnh": "model",
+     "file": "top_blouse_met_cc0.jpg"
+    }
+   ],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "input",
+   "title": "2. Ảnh người đầu vào",
+   "status": "ok",
+   "ms": 3.4,
+   "summary": "600×600 px",
+   "rows": [],
+   "data": {},
+   "images": [
+    {
+     "label": "ảnh gốc",
+     "file": "01_input.jpg"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "title": "3. Chất lượng ảnh & có người",
+   "status": "ok",
+   "ms": 3.4,
+   "summary": "",
+   "rows": [
+    {
+     "kiểm tra": "cạnh ngắn (px)",
+     "giá trị": 600,
+     "quy tắc": "≥ 512",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "độ nét (Laplacian)",
+     "giá trị": 1034.8,
+     "quy tắc": "≥ 60.0",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "độ sáng TB",
+     "giá trị": 125.0,
+     "quy tắc": "45.0 – 220.0",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "người cao / khung hình",
+     "giá trị": 0.494,
+     "quy tắc": "≥ 0.45",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "điểm người (TB top-8)",
+     "giá trị": 0.89,
+     "quy tắc": "≥ 0.25",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "quay lưng",
+     "giá trị": false,
+     "quy tắc": "không",
+     "đạt": true
+    }
+   ],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "pose",
+   "title": "4. Pose (keypoints)",
+   "status": "ok",
+   "ms": 244.2,
+   "summary": "thấy 14/23 điểm thân+chân (ngưỡng điểm ≥ 0.35); bị loại do vô lý giải phẫu: l_ankle, l_knee, r_ankle, r_knee",
+   "rows": [
+    {
+     "index": 5,
+     "name": "l_shoulder",
+     "x": 355.3,
+     "y": 292.2,
+     "score": 0.79,
+     "status": "visible"
+    },
+    {
+     "index": 6,
+     "name": "r_shoulder",
+     "x": 231.3,
+     "y": 294.3,
+     "score": 0.78,
+     "status": "visible"
+    },
+    {
+     "index": 7,
+     "name": "l_elbow",
+     "x": 384.2,
+     "y": 391.4,
+     "score": 0.79,
+     "status": "visible"
+    },
+    {
+     "index": 8,
+     "name": "r_elbow",
+     "x": 194.1,
+     "y": 357.3,
+     "score": 0.82,
+     "status": "visible"
+    },
+    {
+     "index": 9,
+     "name": "l_wrist",
+     "x": 365.6,
+     "y": 481.3,
+     "score": 0.7,
+     "status": "visible"
+    },
+    {
+     "index": 10,
+     "name": "r_wrist",
+     "x": 233.4,
+     "y": 276.7,
+     "score": 0.83,
+     "status": "visible"
+    },
+    {
+     "index": 11,
+     "name": "l_hip",
+     "x": 323.3,
+     "y": 513.3,
+     "score": 0.77,
+     "status": "visible"
+    },
+    {
+     "index": 12,
+     "name": "r_hip",
+     "x": 256.1,
+     "y": 511.2,
+     "score": 0.82,
+     "status": "visible"
+    },
+    {
+     "index": 13,
+     "name": "l_knee",
+     "x": 332.6,
+     "y": 592.8,
+     "score": 0.76,
+     "status": "dropped"
+    },
+    {
+     "index": 14,
+     "name": "r_knee",
+     "x": 264.4,
+     "y": 593.9,
+     "score": 0.79,
+     "status": "dropped"
+    },
+    {
+     "index": 15,
+     "name": "l_ankle",
+     "x": 339.8,
+     "y": 576.3,
+     "score": 0.27,
+     "status": "dropped"
+    },
+    {
+     "index": 16,
+     "name": "r_ankle",
+     "x": 265.4,
+     "y": 583.5,
+     "score": 0.29,
+     "status": "dropped"
+    },
+    {
+     "index": 17,
+     "name": "l_big_toe",
+     "x": 319.1,
+     "y": 646.5,
+     "score": 0.09,
+     "status": "low"
+    },
+    {
+     "index": 18,
+     "name": "l_small_toe",
+     "x": 339.8,
+     "y": 530.8,
+     "score": 0.14,
+     "status": "low"
+    },
+    {
+     "index": 19,
+     "name": "l_heel",
+     "x": 337.7,
+     "y": 646.5,
+     "score": 0.36,
+     "status": "visible"
+    },
+    {
+     "index": 20,
+     "name": "r_big_toe",
+     "x": 232.4,
+     "y": 646.5,
+     "score": 0.16,
+     "status": "low"
+    },
+    {
+     "index": 21,
+     "name": "r_small_toe",
+     "x": 246.8,
+     "y": 646.5,
+     "score": 0.29,
+     "status": "low"
+    },
+    {
+     "index": 22,
+     "name": "r_heel",
+     "x": 261.3,
+     "y": 570.1,
+     "score": 0.34,
+     "status": "low"
+    }
+   ],
+   "data": {},
+   "images": [
+    {
+     "label": "keypoints",
+     "file": "02_pose.jpg"
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "title": "5. Vùng cơ thể cần cho từng món",
+   "status": "ok",
+   "ms": null,
+   "summary": "yêu cầu của các món được gộp lại (áo+quần → toàn thân)",
+   "rows": [
+    {
+     "món": "top",
+     "loại": "bắt buộc",
+     "vùng": "shoulders",
+     "thấy": true,
+     "mã lỗi nếu thiếu": "MISSING_SHOULDERS"
+    },
+    {
+     "món": "top",
+     "loại": "bắt buộc",
+     "vùng": "hips",
+     "thấy": true,
+     "mã lỗi nếu thiếu": "MISSING_HIPS"
+    },
+    {
+     "món": "top",
+     "loại": "khuyến nghị",
+     "vùng": "elbows",
+     "thấy": true,
+     "mã lỗi nếu thiếu": "MISSING_ELBOWS"
+    }
+   ],
+   "data": {
+    "feet_cropped": false,
+    "foot_length_px": null
+   },
+   "images": []
+  },
+  {
+   "id": "verdict",
+   "title": "6. Kết luận gate",
+   "status": "ok",
+   "ms": null,
+   "summary": "pass · tổng 283 ms",
+   "rows": [],
+   "data": {
+    "blocking": 0
+   },
+   "images": []
+  },
+  {
+   "id": "plan",
+   "title": "7. Kế hoạch chạy",
+   "status": "ok",
+   "ms": null,
+   "summary": "profile gpu_clothes_sharp; thứ tự: top (D-006)",
+   "rows": [
+    {
+     "stage": 0,
+     "món": "top",
+     "engine": "fashn_vton_comfy_sharp",
+     "loại engine": "comfy"
+    }
+   ],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "comfy",
+   "title": "8. Kết nối ComfyUI",
+   "status": "ok",
+   "ms": null,
+   "summary": "http://127.0.0.1:8188 — sẵn sàng",
+   "rows": [],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "stage0",
+   "title": "Stage 0: top · engine fashn_vton_comfy_sharp",
+   "status": "ok",
+   "ms": 7126.2,
+   "summary": "7126 ms",
+   "rows": [],
+   "data": {
+    "person_box_xyxy": [
+     94,
+     16,
+     484,
+     600
+    ],
+    "template": "workflows/api/tryon_clothes_fashn_v15_composite.api.json",
+    "values": {
+     "PERSON_IMAGE": "von_person.png",
+     "GARMENT_IMAGE": "top_blouse_met_cc0.jpg",
+     "CATEGORY": "tops",
+     "VON_CATEGORY": "top",
+     "GARMENT_PHOTO_TYPE": "model",
+     "STEPS": 10,
+     "CFG": 1.5,
+     "SEED": 42,
+     "SKIP_CFG_LAST": 4
+    },
+    "prompt_id": "b0be2112-15fc-4246-a680-aab0028bd678",
+    "comfy_ms": 7060.1,
+    "workflow_sent": {
+     "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+       "image": "von_person.png"
+      }
+     },
+     "2": {
+      "class_type": "LoadImage",
+      "inputs": {
+       "image": "top_blouse_met_cc0.jpg"
+      }
+     },
+     "3": {
+      "class_type": "FashnVtonLoader",
+      "inputs": {
+       "model": "fashn-ai/fashn-vton-1.5"
+      }
+     },
+     "4": {
+      "class_type": "FashnVtonInference",
+      "inputs": {
+       "pipeline": [
+        "3",
+        0
+       ],
+       "person_image": [
+        "1",
+        0
+       ],
+       "garment_image": [
+        "2",
+        0
+       ],
+       "garment_photo_type": "model",
+       "category": "tops",
+       "skip_cfg_last_n_steps": 4,
+       "segmentation_free": true,
+       "steps": 10,
+       "cfg": 1.5,
+       "seed": 42,
+       "keep_model_loaded": true,
+       "pose_source": "auto",
+       "parser_backend": "fashn_human_parser"
+      }
+     },
+     "5": {
+      "class_type": "VONGarmentComposite",
+      "inputs": {
+       "original": [
+        "1",
+        0
+       ],
+       "tryon": [
+        "4",
+        0
+       ],
+       "category": "top",
+       "dilate_ratio": 0.015,
+       "feather_ratio": 0.01
+      }
+     },
+     "6": {
+      "class_type": "SaveImage",
+      "inputs": {
+       "images": [
+        "5",
+        0
+       ],
+       "filename_prefix": "von_clothes"
+      }
+     }
+    }
+   },
+   "images": [
+    {
+     "label": "ảnh vào stage",
+     "file": "s0_in.jpg"
+    },
+    {
+     "label": "ảnh sản phẩm",
+     "file": "s0_garment.jpg"
+    },
+    {
+     "label": "person_box",
+     "file": "s0_person_box.jpg"
+    },
+    {
+     "label": "crop_out",
+     "file": "s0_crop_out.jpg"
+    },
+    {
+     "label": "ảnh ra stage",
+     "file": "s0_out.jpg"
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "title": "Kết quả cuối",
+   "status": "ok",
+   "ms": null,
+   "summary": "1 stage, tổng 7466 ms",
+   "rows": [],
+   "data": {},
+   "images": [
+    {
+     "label": "result.png",
+     "file": "99_result.jpg"
+    }
+   ]
+  }
+ ]
+}

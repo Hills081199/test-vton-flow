@@ -1,0 +1,74 @@
+{
+  "_von": {
+    "status": "VERIFIED 2026-12-15 - executed end-to-end via ComfyUI API on Windows 11 + RTX 5060 Ti 16 GB (with scripts/patches/fashn_gpu_speed.patch); quality not yet rated (M3)",
+    "engine": "FASHN VTON v1.5 (drphero ComfyUI-FASHN-VTON) + VON Garment Composite (D-014)",
+    "verify": [
+      "VONGarmentComposite needs the fashn-human-parser package (installed with ComfyUI-FASHN-VTON) and the ComfyUI-VON node pack linked into custom_nodes.",
+      "PERSON_IMAGE is the 2:3 person crop made by von_core (engine param crop_person); the composite keeps its original pixels outside the garment area."
+    ],
+    "placeholders": [
+      "PERSON_IMAGE",
+      "GARMENT_IMAGE",
+      "CATEGORY",
+      "VON_CATEGORY",
+      "GARMENT_PHOTO_TYPE",
+      "STEPS",
+      "CFG",
+      "SEED",
+      "SKIP_CFG_LAST"
+    ]
+  },
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{PERSON_IMAGE}}"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{GARMENT_IMAGE}}"
+    }
+  },
+  "3": {
+    "class_type": "FashnVtonLoader",
+    "inputs": {
+      "model": "fashn-ai/fashn-vton-1.5"
+    }
+  },
+  "4": {
+    "class_type": "FashnVtonInference",
+    "inputs": {
+      "pipeline": ["3", 0],
+      "person_image": ["1", 0],
+      "garment_image": ["2", 0],
+      "garment_photo_type": "{{GARMENT_PHOTO_TYPE}}",
+      "category": "{{CATEGORY}}",
+      "skip_cfg_last_n_steps": "{{SKIP_CFG_LAST}}",
+      "segmentation_free": true,
+      "steps": "{{STEPS}}",
+      "cfg": "{{CFG}}",
+      "seed": "{{SEED}}",
+      "keep_model_loaded": true,
+      "pose_source": "auto",
+      "parser_backend": "fashn_human_parser"
+    }
+  },
+  "5": {
+    "class_type": "VONGarmentComposite",
+    "inputs": {
+      "original": ["1", 0],
+      "tryon": ["4", 0],
+      "category": "{{VON_CATEGORY}}",
+      "dilate_ratio": 0.015,
+      "feather_ratio": 0.01
+    }
+  },
+  "6": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["5", 0],
+      "filename_prefix": "von_clothes"
+    }
+  }
+}

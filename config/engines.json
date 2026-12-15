@@ -5,8 +5,12 @@
     "mac":  {"clothes": "fashn_vton_comfy", "shoes": "mock"},
     "gpu_clothes": {"clothes": "fashn_vton_comfy", "shoes": "mock"},
     "gpu_clothes_fast": {"clothes": "fashn_vton_comfy_fast", "shoes": "mock"},
-    "gpu":  {"clothes": "fashn_vton_comfy", "shoes": "qwen_edit_2509_shoes_comfy"},
-    "gpu_fast": {"clothes": "fashn_vton_comfy_fast", "shoes": "qwen_edit_2509_shoes_comfy_lightning"}
+    "gpu_clothes_fast_nocfg": {"clothes": "fashn_vton_comfy_fast_nocfg", "shoes": "mock"},
+    "gpu_clothes_sharp": {"clothes": "fashn_vton_comfy_sharp", "shoes": "mock"},
+    "gpu_clothes_sharp_12": {"clothes": "fashn_vton_comfy_sharp_12", "shoes": "mock"},
+    "gpu_clothes_sharp_30": {"clothes": "fashn_vton_comfy_sharp_30", "shoes": "mock"},
+    "gpu":  {"clothes": "fashn_vton_comfy_sharp_12", "shoes": "qwen_edit_2509_shoes_comfy"},
+    "gpu_fast": {"clothes": "fashn_vton_comfy_sharp", "shoes": "qwen_edit_2509_shoes_comfy_lightning"}
   },
   "engines": {
     "mock": {"type": "mock"},
@@ -14,14 +18,47 @@
       "type": "comfy",
       "template": "workflows/api/tryon_clothes_fashn_v15.api.json",
       "timeout_s": 1800,
-      "params": {"steps": 30, "cfg": 1.5, "seed": 42},
+      "params": {"steps": 30, "cfg": 1.5, "seed": 42, "skip_cfg_last_n_steps": 1},
       "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
       "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
     },
     "fashn_vton_comfy_fast": {
+      "_note": "D-013: 8 steps, CFG only on the first 2 (needs scripts/patches/fashn_gpu_speed.patch to be fast). ~4.3 s ComfyUI time on RTX 5060 Ti; softer detail than 30 steps.",
       "type": "comfy",
       "template": "workflows/api/tryon_clothes_fashn_v15.api.json",
-      "params": {"steps": 12, "cfg": 1.5, "seed": 42},
+      "params": {"steps": 8, "cfg": 1.5, "seed": 42, "skip_cfg_last_n_steps": 6},
+      "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
+      "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
+    },
+    "fashn_vton_comfy_fast_nocfg": {
+      "_note": "D-013 alternative: 12 steps, no CFG (batch 1 every step). ~5.1 s on RTX 5060 Ti; compare with fashn_vton_comfy_fast in M3/M6.",
+      "type": "comfy",
+      "template": "workflows/api/tryon_clothes_fashn_v15.api.json",
+      "params": {"steps": 12, "cfg": 1.0, "seed": 42, "skip_cfg_last_n_steps": 0},
+      "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
+      "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
+    },
+    "fashn_vton_comfy_sharp": {
+      "_note": "D-014: 2:3 crop around the person + keep original pixels outside the garment (VON Garment Composite). 10 steps, CFG on the first 6.",
+      "type": "comfy",
+      "template": "workflows/api/tryon_clothes_fashn_v15_composite.api.json",
+      "params": {"steps": 10, "cfg": 1.5, "seed": 42, "skip_cfg_last_n_steps": 4, "crop_person": true, "crop_pad_ratio": 0.12},
+      "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
+      "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
+    },
+    "fashn_vton_comfy_sharp_12": {
+      "_note": "D-014: crop + composite, 12 steps, CFG on 11 (closest to 30 steps: SSIM 0.988 on one sample).",
+      "type": "comfy",
+      "template": "workflows/api/tryon_clothes_fashn_v15_composite.api.json",
+      "params": {"steps": 12, "cfg": 1.5, "seed": 42, "skip_cfg_last_n_steps": 1, "crop_person": true, "crop_pad_ratio": 0.12},
+      "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
+      "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
+    },
+    "fashn_vton_comfy_sharp_30": {
+      "_note": "D-014: crop + composite, 30 steps (quality reference).",
+      "type": "comfy",
+      "template": "workflows/api/tryon_clothes_fashn_v15_composite.api.json",
+      "params": {"steps": 30, "cfg": 1.5, "seed": 42, "skip_cfg_last_n_steps": 1, "crop_person": true, "crop_pad_ratio": 0.12},
       "category_map": {"top": "tops", "bottom": "bottoms", "one_piece": "one-pieces"},
       "photo_type_map": {"auto": "flat-lay", "flat_lay": "flat-lay", "model": "model"}
     },

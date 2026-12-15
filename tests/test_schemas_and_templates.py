@@ -23,8 +23,8 @@ def test_gate_cases_match_schema():
 
 
 def test_templates_fill_completely():
-    values = {k: "x" for k in ("PERSON_IMAGE", "GARMENT_IMAGE", "CATEGORY", "GARMENT_PHOTO_TYPE", "PROMPT")}
-    values.update(STEPS=4, CFG=1.0, SEED=1)
+    values = {k: "x" for k in ("PERSON_IMAGE", "GARMENT_IMAGE", "CATEGORY", "VON_CATEGORY", "GARMENT_PHOTO_TYPE", "PROMPT")}
+    values.update(STEPS=4, CFG=1.0, SEED=1, SKIP_CFG_LAST=1)
     for p in glob.glob(os.path.join(ROOT, "workflows", "api", "*.api.json")):
         wf = fill_template(load_template(p), values)
         assert "_von" not in wf

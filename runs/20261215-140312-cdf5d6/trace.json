@@ -1,0 +1,426 @@
+{
+ "steps": [
+  {
+   "id": "request",
+   "title": "1. Yêu cầu",
+   "status": "ok",
+   "ms": null,
+   "summary": "1 món: top",
+   "rows": [
+    {
+     "món": "top",
+     "độ dài": "-",
+     "loại ảnh": "flat_lay",
+     "file": "top_hoodie_cc0.jpg"
+    }
+   ],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "input",
+   "title": "2. Ảnh người đầu vào",
+   "status": "ok",
+   "ms": 5.0,
+   "summary": "960×1494 px",
+   "rows": [],
+   "data": {},
+   "images": [
+    {
+     "label": "ảnh gốc",
+     "file": "01_input.jpg"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "title": "3. Chất lượng ảnh & có người",
+   "status": "ok",
+   "ms": 5.0,
+   "summary": "",
+   "rows": [
+    {
+     "kiểm tra": "cạnh ngắn (px)",
+     "giá trị": 960,
+     "quy tắc": "≥ 512",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "độ nét (Laplacian)",
+     "giá trị": 195.7,
+     "quy tắc": "≥ 60.0",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "độ sáng TB",
+     "giá trị": 135.9,
+     "quy tắc": "45.0 – 220.0",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "người cao / khung hình",
+     "giá trị": 0.709,
+     "quy tắc": "≥ 0.45",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "điểm người (TB top-8)",
+     "giá trị": 0.93,
+     "quy tắc": "≥ 0.25",
+     "đạt": true
+    },
+    {
+     "kiểm tra": "quay lưng",
+     "giá trị": false,
+     "quy tắc": "không",
+     "đạt": true
+    }
+   ],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "pose",
+   "title": "4. Pose (keypoints)",
+   "status": "ok",
+   "ms": 247.0,
+   "summary": "thấy 15/23 điểm thân+chân (ngưỡng điểm ≥ 0.35)",
+   "rows": [
+    {
+     "index": 5,
+     "name": "l_shoulder",
+     "x": 713.3,
+     "y": 546.2,
+     "score": 0.77,
+     "status": "visible"
+    },
+    {
+     "index": 6,
+     "name": "r_shoulder",
+     "x": 276.3,
+     "y": 507.1,
+     "score": 0.84,
+     "status": "visible"
+    },
+    {
+     "index": 7,
+     "name": "l_elbow",
+     "x": 766.6,
+     "y": 929.9,
+     "score": 0.95,
+     "status": "visible"
+    },
+    {
+     "index": 8,
+     "name": "r_elbow",
+     "x": 191.0,
+     "y": 858.9,
+     "score": 0.89,
+     "status": "visible"
+    },
+    {
+     "index": 9,
+     "name": "l_wrist",
+     "x": 805.7,
+     "y": 1256.8,
+     "score": 0.94,
+     "status": "visible"
+    },
+    {
+     "index": 10,
+     "name": "r_wrist",
+     "x": 116.4,
+     "y": 1160.9,
+     "score": 0.95,
+     "status": "visible"
+    },
+    {
+     "index": 11,
+     "name": "l_hip",
+     "x": 581.9,
+     "y": 1274.6,
+     "score": 0.75,
+     "status": "visible"
+    },
+    {
+     "index": 12,
+     "name": "r_hip",
+     "x": 265.6,
+     "y": 1253.3,
+     "score": 0.79,
+     "status": "visible"
+    },
+    {
+     "index": 13,
+     "name": "l_knee",
+     "x": 603.2,
+     "y": 1498.4,
+     "score": 0.44,
+     "status": "visible"
+    },
+    {
+     "index": 14,
+     "name": "r_knee",
+     "x": 219.4,
+     "y": 1505.5,
+     "score": 0.52,
+     "status": "visible"
+    },
+    {
+     "index": 15,
+     "name": "l_ankle",
+     "x": 667.1,
+     "y": 1658.3,
+     "score": 0.26,
+     "status": "low"
+    },
+    {
+     "index": 16,
+     "name": "r_ankle",
+     "x": 297.6,
+     "y": 1658.3,
+     "score": 0.26,
+     "status": "low"
+    },
+    {
+     "index": 17,
+     "name": "l_big_toe",
+     "x": 716.9,
+     "y": 1658.3,
+     "score": 0.12,
+     "status": "low"
+    },
+    {
+     "index": 18,
+     "name": "l_small_toe",
+     "x": 716.9,
+     "y": 1658.3,
+     "score": 0.23,
+     "status": "low"
+    },
+    {
+     "index": 19,
+     "name": "l_heel",
+     "x": 596.1,
+     "y": 1658.3,
+     "score": 0.27,
+     "status": "low"
+    },
+    {
+     "index": 20,
+     "name": "r_big_toe",
+     "x": 130.6,
+     "y": 1658.3,
+     "score": 0.13,
+     "status": "low"
+    },
+    {
+     "index": 21,
+     "name": "r_small_toe",
+     "x": 155.5,
+     "y": 1658.3,
+     "score": 0.23,
+     "status": "low"
+    },
+    {
+     "index": 22,
+     "name": "r_heel",
+     "x": 173.2,
+     "y": 1658.3,
+     "score": 0.23,
+     "status": "low"
+    }
+   ],
+   "data": {},
+   "images": [
+    {
+     "label": "keypoints",
+     "file": "02_pose.jpg"
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "title": "5. Vùng cơ thể cần cho từng món",
+   "status": "ok",
+   "ms": null,
+   "summary": "yêu cầu của các món được gộp lại (áo+quần → toàn thân)",
+   "rows": [
+    {
+     "món": "top",
+     "loại": "bắt buộc",
+     "vùng": "shoulders",
+     "thấy": true,
+     "mã lỗi nếu thiếu": "MISSING_SHOULDERS"
+    },
+    {
+     "món": "top",
+     "loại": "bắt buộc",
+     "vùng": "hips",
+     "thấy": true,
+     "mã lỗi nếu thiếu": "MISSING_HIPS"
+    },
+    {
+     "món": "top",
+     "loại": "khuyến nghị",
+     "vùng": "elbows",
+     "thấy": true,
+     "mã lỗi nếu thiếu": "MISSING_ELBOWS"
+    }
+   ],
+   "data": {
+    "feet_cropped": false,
+    "foot_length_px": null
+   },
+   "images": []
+  },
+  {
+   "id": "verdict",
+   "title": "6. Kết luận gate",
+   "status": "ok",
+   "ms": null,
+   "summary": "pass · tổng 286 ms",
+   "rows": [],
+   "data": {
+    "blocking": 0
+   },
+   "images": []
+  },
+  {
+   "id": "plan",
+   "title": "7. Kế hoạch chạy",
+   "status": "ok",
+   "ms": null,
+   "summary": "profile gpu_clothes_fast; thứ tự: top (D-006)",
+   "rows": [
+    {
+     "stage": 0,
+     "món": "top",
+     "engine": "fashn_vton_comfy_fast",
+     "loại engine": "comfy"
+    }
+   ],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "comfy",
+   "title": "8. Kết nối ComfyUI",
+   "status": "ok",
+   "ms": null,
+   "summary": "http://127.0.0.1:8188 — sẵn sàng",
+   "rows": [],
+   "data": {},
+   "images": []
+  },
+  {
+   "id": "stage0",
+   "title": "Stage 0: top · engine fashn_vton_comfy_fast",
+   "status": "ok",
+   "ms": 4711.3,
+   "summary": "4711 ms",
+   "rows": [],
+   "data": {
+    "template": "workflows/api/tryon_clothes_fashn_v15.api.json",
+    "values": {
+     "PERSON_IMAGE": "von_person.png",
+     "GARMENT_IMAGE": "top_hoodie_cc0.jpg",
+     "CATEGORY": "tops",
+     "GARMENT_PHOTO_TYPE": "flat-lay",
+     "STEPS": 8,
+     "CFG": 1.5,
+     "SEED": 42,
+     "SKIP_CFG_LAST": 6
+    },
+    "prompt_id": "7c0f9a1e-6d7e-4c01-8904-e081f7815c87",
+    "comfy_ms": 4624.5,
+    "workflow_sent": {
+     "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+       "image": "von_person.png"
+      }
+     },
+     "2": {
+      "class_type": "LoadImage",
+      "inputs": {
+       "image": "top_hoodie_cc0.jpg"
+      }
+     },
+     "3": {
+      "class_type": "FashnVtonLoader",
+      "inputs": {
+       "model": "fashn-ai/fashn-vton-1.5"
+      }
+     },
+     "4": {
+      "class_type": "FashnVtonInference",
+      "inputs": {
+       "pipeline": [
+        "3",
+        0
+       ],
+       "person_image": [
+        "1",
+        0
+       ],
+       "garment_image": [
+        "2",
+        0
+       ],
+       "garment_photo_type": "flat-lay",
+       "category": "tops",
+       "skip_cfg_last_n_steps": 6,
+       "segmentation_free": true,
+       "steps": 8,
+       "cfg": 1.5,
+       "seed": 42,
+       "keep_model_loaded": true,
+       "pose_source": "auto",
+       "parser_backend": "fashn_human_parser"
+      }
+     },
+     "5": {
+      "class_type": "SaveImage",
+      "inputs": {
+       "images": [
+        "4",
+        0
+       ],
+       "filename_prefix": "von_clothes"
+      }
+     }
+    }
+   },
+   "images": [
+    {
+     "label": "ảnh vào stage",
+     "file": "s0_in.jpg"
+    },
+    {
+     "label": "ảnh sản phẩm",
+     "file": "s0_garment.jpg"
+    },
+    {
+     "label": "ảnh ra stage",
+     "file": "s0_out.jpg"
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "title": "Kết quả cuối",
+   "status": "ok",
+   "ms": null,
+   "summary": "1 stage, tổng 5122 ms",
+   "rows": [],
+   "data": {},
+   "images": [
+    {
+     "label": "result.png",
+     "file": "99_result.jpg"
+    }
+   ]
+  }
+ ]
+}
